@@ -52,7 +52,7 @@ if [ "x$cmd" == "xadd" ] && [ "x$flags" == "xglobal" ]; then
           fi
      fi
    else
-     if [[ $addr == 169.254* ]] || [[ $addr == 192.168.18.10 ]]; then
+     if [[ $addr == 169.254* ]] || [[ $addr == 192.168.18.10 ]] || [[ $addr == 192.0.2.10 ]] || [[ $addr == 192.0.2.11 ]]; then
 	     echo " Ignoring zero config IP or default ip assigned for  $ifc"
      else
 	     echo " Creating IPv4 flags for $ifc"
