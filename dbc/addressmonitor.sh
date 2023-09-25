@@ -20,9 +20,13 @@ if [ "$1" = "delete" ] && [ "$2" = "ipv6" ] && [ "$3" = "wlan0" ] && [ "$5" = "g
     if [ $Device_Uptime -ge $Uptime_Threshold ]; then
         currentipv6=`getIPV6Address`
         if [ -z "$currentipv6" ]; then
-            echo "`/bin/timestamp` After ten minutes executing netmonitor recovery script file to recover ipv6 address" >> $LOG_FILE
-            touch /opt/recover_ipv6
-            sh /lib/rdk/netmonitor_recovery.sh &
+            if [ -f $LNFPROGRESS_FILE ]; then
+                echo "`/bin/timestamp` Ignoring delete event since LNF recovery is in progress" >> $LOG_FILE
+            else
+                echo "`/bin/timestamp` After ten minutes executing netmonitor recovery script file to recover ipv6 address" >> $LOG_FILE
+                touch /opt/recover_ipv6
+                sh /lib/rdk/netmonitor_recovery.sh &
+            fi
         else
             echo "`/bin/timestamp` Ignoring delete event since ipv6 address is already available" >> $LOG_FILE
         fi
