@@ -47,12 +47,8 @@ export RDK_TARGET_PATH=${RDK_TARGET_PATH-$RDK_SOURCE_PATH}
 export RDK_FSROOT_PATH=${RDK_FSROOT_PATH-`readlink -m $RDK_PROJECT_ROOT_PATH/sdk/fsroot/ramdisk`}
 export RDK_TOOLCHAIN_PATH=$RDK_PROJECT_ROOT_PATH/sdk/toolchain/arm-linux-gnueabihf
 
-if [ "$XCAM_MODEL" != "XHB1" ];then
-    export RDK_DUMP_SYMS=${RDK_PROJECT_ROOT_PATH}/utility/prebuilts/breakpad-prebuilts/x86/dump_syms
-    export STRIP=${RDK_TOOLCHAIN_PATH}/arm-linux-gnueabihf/bin/arm-linux-gnueabihf-strip
-else
-    export RDK_DUMP_SYMS=${RDK_PROJECT_ROOT_PATH}/utility/prebuilts/breakpad-prebuilts/x64/dump_syms
-fi
+export STRIP=${RDK_TOOLCHAIN_PATH}/arm-linux-gnueabihf/bin/arm-linux-gnueabihf-strip
+
 if [ "$XCAM_MODEL" == "SCHC2" ]; then
     export RDK_PATCHES=${RDK_PROJECT_ROOT_PATH}/build/components/amba/opensource/patch
 else
