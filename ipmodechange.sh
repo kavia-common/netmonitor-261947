@@ -43,14 +43,14 @@ if [ "x$mode" = "x10" ]; then
 fi
 if [ "$opern" = "add" ]; then
     #Check and create the route flag
-    echo "Adding Route Flag" >> /opt/logs/netsrvmgr.log
+    echo "`/bin/timestamp` Adding Route Flag" >> /opt/logs/netsrvmgr.log
     if [ "x$lmode" = "xipv4" ];
     then
 	   touch /tmp/ipv4_route
 	   if [ ! -f /tmp/ipv6_mode ] && [ ! -f /tmp/ipv4_mode ];
 	   then
                if [ -f /tmp/ipv4_global ]; then
-		   echo "Publishing ipmode change to ipv4" >> $LOGFILE
+		   echo "`/bin/timestamp` Publishing ipmode change to ipv4" >> $LOGFILE
 		   /usr/bin/IARM_event_sender IpmodeEvent 1 ipv4
 		   touch /tmp/ipv4_mode
                fi
@@ -58,21 +58,21 @@ if [ "$opern" = "add" ]; then
    elif [ "x$lmode" = "xipv6" ]; then
 	   touch /tmp/ipv6_route
            if [ -f /tmp/ipv6_global ]; then
-               echo "Publishing ipmode change to ipv6" >> $LOGFILE
+               echo "`/bin/timestamp` Publishing ipmode change to ipv6" >> $LOGFILE
                /usr/bin/IARM_event_sender IpmodeEvent 1 ipv6
                touch /tmp/ipv6_mode
            fi
    fi
 elif [ "$opern" = "delete" ]; then
     #Remove flag and IP for delete operation
-    echo "Deleting Route Flag" >> $LOGFILE
+    echo "`/bin/timestamp` Deleting Route Flag" >> $LOGFILE
     if [ "x$lmode" = "xipv6" ];
     then
 	   rm -f  /tmp/ipv6_route
            if [ ! -f /tmp/ipv6_global ]; then
                rm -f  /tmp/ipv6_mode
                if [ -f /tmp/ipv4_route ]; then
-		   echo "Publishing ipmode change to ipv4" >> $LOGFILE
+		   echo "`/bin/timestamp` Publishing ipmode change to ipv4" >> $LOGFILE
 		   /usr/bin/IARM_event_sender IpmodeEvent 1 ipv4
 		   touch /tmp/ipv4_mode
                fi

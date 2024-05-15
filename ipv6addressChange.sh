@@ -137,9 +137,9 @@ if [ $ifc == "$WIFI_INTERFACE" ] || [ $ifc == "$MOCA_INTERFACE" ] || [ $ifc == "
    if [ -d /opt/logs ] && [ $mode == "ipv6" ]; then
       ra_enabled=`sysctl -n net.ipv6.conf.$ifc.accept_ra`
       if [ "$ra_enabled" == "1" ]; then
-       echo "Address : $addr, is $cmd ed using SLAAC(RA) for interface $ifc" >> /opt/logs/netsrvmgr.log
+       echo "`/bin/timestamp` Address : $addr, is $cmd ed using SLAAC(RA) for interface $ifc" >> /opt/logs/netsrvmgr.log
       else
-       echo "Address : $addr, is $cmd ed for interface $ifc" >> /opt/logs/netsrvmgr.log
+       echo "`/bin/timestamp` Address : $addr, is $cmd ed for interface $ifc" >> /opt/logs/netsrvmgr.log
       fi
    fi
 
@@ -153,11 +153,11 @@ if [ $ifc == "$WIFI_INTERFACE" ] || [ $ifc == "$MOCA_INTERFACE" ] || [ $ifc == "
 
   if [ "x$flags" == "xglobal" ]; then
        if [ ! -f /tmp/Dropbear_restart_disabled ]; then
-            echo "Restarting Dropbear due to global ip address changes" >> /opt/logs/dropbear.log
+            echo "`/bin/timestamp` Restarting Dropbear due to global ip address changes" >> /opt/logs/dropbear.log
             systemctl reset-failed dropbear.service
             systemctl restart dropbear.service &
        else
-            echo "Preventing Dropbear restarts" >> /opt/logs/dropbear.log
+            echo "`/bin/timestamp` Preventing Dropbear restarts" >> /opt/logs/dropbear.log
        fi
   fi
 fi
