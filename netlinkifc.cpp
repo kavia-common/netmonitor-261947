@@ -640,29 +640,31 @@ void delete_route_cb(struct nl_object *obj, void *arg)
    cout << "  pref_src:" << nl_addr2str(rtnl_route_get_pref_src(route), addBuf, sizeof(addBuf)) << endl;
 #endif
 
-    if (RTN_LOCAL == rtnl_route_get_type(route)) {
-        cout<<"NetLinkIfc::delete_route_cb: Refusing to delete local route. Returning"<<endl;
-        return;
-    }
+   uint32_t route_type = rtnl_route_get_type(route);
+   if ((RTN_LOCAL == route_type) || (RTN_MULTICAST == route_type) || (RTN_ANYCAST == route_type) || (RTN_BROADCAST == route_type)) 
+   {
+#ifdef ENABLE_RDKLOGGER
+       RDK_LOG(RDK_LOG_INFO, "LOG.RDK.NLMON", " NetLinkIfc::delete_route_cb: Refusing to delete local,multicast,anycast and broadcast route. Returning \n", __FILE__, __LINE__);
+#else
+       cout<<"NetLinkIfc::delete_route_cb: Refusing to delete local route. Returning"<<endl;
+#endif
+       return;
+   }
 
    if ((err = rtnl_route_delete((struct nl_sock *)arg, route, 0)) < 0)
    {
-#ifdef _DEBUG
 #ifdef ENABLE_RDKLOGGER
    RDK_LOG(RDK_LOG_ERROR, "LOG.RDK.NLMON", "%s(%d):Unable to delete route:%s \n", __FILE__, __LINE__,nl_geterror(err));
 #else
    cout <<"Unable to delete route: "<<nl_geterror(err)<<endl;
 #endif
-#endif
    }
    else
    {
-#ifdef _DEBUG_
 #ifdef ENABLE_RDKLOGGER
       RDK_LOG(RDK_LOG_INFO, "LOG.RDK.NLMON", "%s(%d):SUCCESSFULLY DELETED ROUTE \n", __FILE__, __LINE__);
 #else
       cout<<"SUCCESSFULLY DELETED ROUTE"<<endl;
-#endif
 #endif
    }
 }
